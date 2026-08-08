@@ -1,4 +1,4 @@
-"""Save a customer's booking into Google Sheets."""
+"""Save a customer's reservation into Google Sheets."""
 from datetime import datetime
 
 import gspread
@@ -14,19 +14,19 @@ _worksheet = (
 
 
 @tool
-def save_booking(name: str, phone: str, service: str,
+def save_booking(name: str, phone: str, guests: str,
                  preferred_time: str, notes: str = "") -> str:
-    """Save a customer's grooming booking to the salon's records.
-    Call this ONLY after you have the customer's name, phone, the service,
+    """Save a customer's table reservation to the restaurant's records.
+    Call this ONLY after you have the customer's name, phone, the number of guests,
     and their preferred date/time.
 
     Args:
         name: customer's full name
         phone: customer's phone number
-        service: the grooming service requested
+        guests: number of people in the party (e.g. "4", "2 adults")
         preferred_time: preferred date and/or time
-        notes: any extra details (breed, size, special requests)
+        notes: any extra details (allergies, birthday, high chair, etc.)
     """
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    _worksheet.append_row([timestamp, name, phone, service, preferred_time, notes])
-    return f"Booking saved for {name} ({service}, {preferred_time})."
+    _worksheet.append_row([timestamp, name, phone, guests, preferred_time, notes])
+    return f"Reservation saved for {name} ({guests} guests, {preferred_time})."

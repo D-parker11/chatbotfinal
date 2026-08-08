@@ -93,10 +93,7 @@ credentials/         Google service-account.json (git-ignored — never committe
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1                 # prompt should show (.venv)
 python -m pip install --upgrade pip
-pip install -r requirements.txt              # Session 1
-pip install -r requirements_session2.txt     # LangChain + Gemini
-pip install -r requirements_session3.txt     # Pinecone
-pip install gspread                           # Session 4 — Google Sheets
+pip install gspread                          
 ```
 > Every new terminal: **activate the venv first** (`.\.venv\Scripts\Activate.ps1`).
 
@@ -135,7 +132,6 @@ Then register the webhook in Meta: **Callback URL** = `https://<ngrok-url>/webho
 | `FB_PAGE_ACCESS_TOKEN` | ✅ | Page Access Token (from the Messenger settings; extend to 60 days) |
 | `LLM_PROVIDER` | ✅ | `gemini` (default) or `openai` |
 | `GOOGLE_API_KEY` | ✅* | Gemini key (required when `LLM_PROVIDER=gemini`) — also used for embeddings |
-| `OPENAI_API_KEY` | ✅* | Only when `LLM_PROVIDER=openai` |
 | `PINECONE_API_KEY` | ✅ | Pinecone key (starts with `pcsk_`) |
 | `PINECONE_INDEX_NAME` | – | Vector index name (default `fanpage-faqs`) |
 | `GOOGLE_SHEETS_ID` | ✅ | Spreadsheet ID (the part between `/d/` and `/edit`) |
@@ -153,21 +149,6 @@ python scripts/local_test.py                                        # interactiv
 ```
 A booking with all four details in one message writes a real row to your sheet. Then test live on Messenger (as the page admin).
 
----
-
-## Branches
-
-| Branch | Contents |
-|---|---|
-| **`main`** *(default)* | The complete project — full code, all four capabilities |
-| `session1` | Echo bot + Session 1 setup guide |
-| `session2` | + LangChain agent & memory + Session 2 guide |
-| `session3` | + Pinecone RAG + Session 3 guide |
-| `session4` | + Google Sheets booking + Session 4 guide |
-
-Each `sessionN` branch is a working checkpoint with its own step-by-step **HTML guide** — handy for teaching or catching up.
-
----
 
 ## Security
 
@@ -179,7 +160,7 @@ Each `sessionN` branch is a working checkpoint with its own step-by-step **HTML 
 
 ## Credits
 
-Capstone for **STEP IT Academy · AI Module 8** — Phnom Penh.
-Persona, FAQ data, and fanpage: *Happy Paws Pet Salon* — replace with your own business to make it yours.
+Capstone for **STEP IT Academy** — Phnom Penh.
+Persona, FAQ data, and fanpage: *Bopha Khmer Kitchen* 
 
 <!-- TODO: add your live fanpage URL and a one-line persona description here before submitting. -->
